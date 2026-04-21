@@ -1,0 +1,176 @@
+:root {
+  --bg: #0b0f17;
+  --card: #131a2a;
+  --accent: #00e5ff;
+  --accent-glow: #00e5ff55;
+  --text: #e2e8f0;
+  --danger: #ff4d6d;
+  --warning: #ffb347;
+  --success: #2ecc71;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', 'Inter', system-ui, sans-serif;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+}
+
+.logo h1 {
+  margin: 0;
+  font-weight: 600;
+  font-size: 2.2rem;
+  background: linear-gradient(135deg, #a0e9ff, #00e5ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.5px;
+}
+
+.tagline {
+  margin: 5px 0 0;
+  opacity: 0.7;
+  font-size: 0.9rem;
+}
+
+.upload-area {
+  border: 2px dashed #2a3a5c;
+  border-radius: 16px;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  background: var(--card);
+  transition: border 0.2s, box-shadow 0.2s;
+  margin-bottom: 2rem;
+}
+
+.upload-area:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 20px var(--accent-glow);
+}
+
+.upload-area input {
+  display: none;
+}
+
+.upload-label {
+  background: linear-gradient(145deg, #1e2b45, #131a2a);
+  padding: 0.8rem 2rem;
+  border-radius: 40px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid #2e4a6a;
+  transition: 0.2s;
+  display: inline-block;
+  margin-top: 1rem;
+}
+
+.upload-label:hover {
+  background: #1e3a5f;
+  border-color: var(--accent);
+}
+
+.upload-icon {
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+}
+
+.file-name {
+  margin-top: 1rem;
+  font-family: monospace;
+  background: #0a111c;
+  padding: 6px 12px;
+  border-radius: 20px;
+  display: inline-block;
+}
+
+.analyze-btn {
+  background: var(--accent);
+  color: #0b0f17;
+  border: none;
+  padding: 12px 32px;
+  font-weight: bold;
+  font-size: 1.1rem;
+  border-radius: 40px;
+  cursor: pointer;
+  margin-top: 1.5rem;
+  transition: all 0.2s;
+  box-shadow: 0 0 15px var(--accent-glow);
+}
+
+.analyze-btn:disabled {
+  opacity: 0.4;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.result-card {
+  background: var(--card);
+  border-radius: 24px;
+  padding: 2rem;
+  border-left: 6px solid var(--accent);
+  margin-top: 2rem;
+}
+
+.threat-badge {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 30px;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+
+.threat-HIGH { background: var(--danger); color: white; }
+.threat-MEDIUM { background: var(--warning); color: #0b0f17; }
+.threat-LOW { background: var(--success); color: #0b0f17; }
+.threat-CRITICAL { background: #c41e3a; color: white; animation: pulse 1.5s infinite; }
+
+@keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.7; } 100% { opacity: 1; } }
+
+.pattern-list {
+  list-style: none;
+  padding: 0;
+}
+
+.pattern-list li {
+  background: #1e2b3c;
+  margin: 8px 0;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-family: monospace;
+}
+
+.recommendation-box {
+  background: #0f1a26;
+  border-radius: 16px;
+  padding: 1.5rem;
+  border: 1px solid #2a4a6a;
+  margin-top: 1rem;
+}
+
+.log-preview {
+  background: #0a0f18;
+  border-radius: 12px;
+  padding: 1rem;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.8rem;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  border: 1px solid #2a3f5a;
+}
